@@ -10,7 +10,7 @@ use std::time::{Duration, Instant};
 use artcraft_launcher_core::catalog::{self, SUITE};
 use artcraft_launcher_core::hosted::{HostedRelease, Releases as Answer};
 use artcraft_launcher_core::protocol::{LatestRelease, Source};
-use artcraft_launcher_core::release::Release;
+use artcraft_launcher_core::release::{Release, ReleaseQuery};
 use artcraft_launcher_native::http::Http;
 use artcraft_launcher_native::source::{GitHubSource, ReleaseSource};
 
@@ -80,14 +80,14 @@ fn look_up(source: &dyn ReleaseSource, prereleases: bool) -> Answer {
             if !crate::hosting::hostable(app) {
                 return HostedRelease { id: app.id.to_string(), latest: LatestRelease::None };
             }
-            let answer = source.latest(app.repo, prereleases);
+            let answer = source.latest(&ReleaseQuery::for_app(app, app.repo), prereleases);
             if matches!(answer.latest, LatestRelease::Found(_)) {
                 used = answer.source;
             }
             HostedRelease { id: app.id.to_string(), latest: answer.latest }
         })
         .collect();
-    let launcher = match source.latest(catalog::LAUNCHER_REPO, false).latest {
+    let launcher = match source.latest(&ReleaseQuery::for_app(&catalog::LAUNCHER, catalog::LAUNCHER_REPO), false).latest {
         LatestRelease::Found(r) => Some(r),
         _ => None,
     };
@@ -113,7 +113,8 @@ mod tests {
     struct Fake;
 
     impl ReleaseSource for Fake {
-        fn latest(&self, repo: &str, _prereleases: bool) -> SourceAnswer {
+        fn latest(&self, query: &ReleaseQuery, _prereleases: bool) -> SourceAnswer {
+            let repo = query.repo.as_str();
             let latest = if repo == "storytold/photocraft" {
                 LatestRelease::Found(Release { tag: "v0.8.2".into(), ..Release::default() })
             } else {
@@ -121,7 +122,7 @@ mod tests {
             };
             SourceAnswer { latest, source: Source::GitHubPages }
         }
-        fn cached(&self, _repo: &str, _prereleases: bool) -> Option<LatestRelease> {
+        fn cached(&self, _query: &ReleaseQuery, _prereleases: bool) -> Option<LatestRelease> {
             None
         }
         fn rate_limited_until(&self) -> Option<i64> {
@@ -145,11 +146,12 @@ mod tests {
     fn community_apps_are_not_looked_up() {
         struct Asked(std::sync::Mutex<Vec<String>>);
         impl ReleaseSource for Asked {
-            fn latest(&self, repo: &str, _prereleases: bool) -> SourceAnswer {
+            fn latest(&self, query: &ReleaseQuery, _prereleases: bool) -> SourceAnswer {
+                let repo = query.repo.as_str();
                 self.0.lock().unwrap().push(repo.to_string());
                 SourceAnswer { latest: LatestRelease::None, source: Source::GitHubApi }
             }
-            fn cached(&self, _repo: &str, _prereleases: bool) -> Option<LatestRelease> {
+            fn cached(&self, _query: &ReleaseQuery, _prereleases: bool) -> Option<LatestRelease> {
                 None
             }
             fn rate_limited_until(&self) -> Option<i64> {

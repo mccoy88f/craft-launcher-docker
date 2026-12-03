@@ -30,7 +30,7 @@ impl Backend for Hosted {
     }
     fn capabilities(&self) -> Capabilities {
         // As the launcher server's backend: everything shows; signing in decides what goes through.
-        Capabilities { manage_apps: true, reveal_label: "", self_update: false, install_apps: true, web_apps: true }
+        Capabilities { manage_apps: true, reveal_label: "", self_update: false, install_apps: true, web_apps: true, desktop_shortcuts: false }
     }
     fn signed_in(&self) -> Option<bool> {
         Some(self.admin)
@@ -92,7 +92,7 @@ fn events() -> Vec<Event> {
 /// The MCP server as an administrator's page gets it: PhotoCraft on, one token.
 fn mcp_event() -> Event {
     use artcraft_launcher_core::hosted::{McpApp, McpFile, McpFiles, McpState, McpToken};
-    Event::Mcp(McpState {
+    Event::HostedMcp(McpState {
         enabled: true,
         retention_days: 7,
         quota_bytes: 2 << 30,
@@ -181,7 +181,7 @@ fn visitors_see_everything_and_their_changes_ask_to_sign_in() {
     assert!(h.query_by_label_contains("Download for").is_none());
     h.query_all_by_label("Open").next().unwrap().click();
     h.run_steps(2);
-    assert!(sent.borrow().iter().any(|c| matches!(c, Command::Launch { app } if app == "photocraft")), "{:?}", sent.borrow());
+    assert!(sent.borrow().iter().any(|c| matches!(c, Command::Launch { app, .. } if app == "photocraft")), "{:?}", sent.borrow());
     // Install goes to the backend, which takes a visitor to the sign-in page.
     h.get_by_label("Install").scroll_to_me();
     h.run_steps(2);
@@ -276,6 +276,10 @@ fn the_administrator_downloads_deletes_and_adds_a_clients_files() {
     h.get_by_label_contains("deleted in 7 days");
     h.get_by_label_contains("Earlier files");
     h.get_by_label_contains("deleted in 1 day");
+    h.query_all_by_label("Download").next().unwrap().scroll_to_me();
+    h.run_steps(2);
+    h.query_all_by_label("Download").next().unwrap().hover();
+    h.run_steps(2);
     h.query_all_by_label("Download").next().unwrap().click();
     h.run_steps(2);
     assert!(sent.borrow().iter().any(|c| matches!(c, Command::McpDownload { client, path, .. } if client == "t1" && path == "scozziando.png")));
@@ -327,7 +331,7 @@ fn revoking_a_token_asks_first_and_says_its_files_go() {
 /// The MCP state with PhotoCraft's release not compatible but its code buildable (`source`), and
 /// EffectCraft's not compatible at all.
 fn incompatible_event(source: artcraft_launcher_core::hosted::McpSource) -> Event {
-    let Event::Mcp(mut state) = mcp_event() else { unreachable!() };
+    let Event::HostedMcp(mut state) = mcp_event() else { unreachable!() };
     for app in &mut state.apps {
         match app.id.as_str() {
             "photocraft" => {
@@ -341,7 +345,7 @@ fn incompatible_event(source: artcraft_launcher_core::hosted::McpSource) -> Even
             _ => {}
         }
     }
-    Event::Mcp(state)
+    Event::HostedMcp(state)
 }
 
 #[test]

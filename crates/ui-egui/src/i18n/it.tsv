@@ -503,3 +503,253 @@ materialcraft	Preview materials in 2D and on 3D models.	Guarda l'anteprima dei m
 	Installable apps	App installabili
 	Enable single-app PWAs	Abilita PWA singole app
 	Each installed app can be installed on its own (Install app in the browser's menu, or Add to Home Screen), with its own name and icon, besides the launcher.	Ogni app installata si può installare da sola (Installa app nel menu del browser, oppure Aggiungi alla schermata Home), con nome e icona propri, oltre al launcher.
+
+# Added with the upstream merge to 0.20.7: launch options, developer builds, fonts, extensions,
+# announcements, desktop AI agents and new apps.
+	Open {version}	Apri {version}
+	Open {installed} without updating. {latest} stays available.	Apri {installed} senza aggiornare. {latest} resta disponibile.
+	{latest} is out, but ArtCraft Launcher can't install it over this copy.	È uscita la {latest}, ma ArtCraft Launcher non può installarla sopra questa copia.
+	ArtCraft Launcher can't install version {version} over this copy.	ArtCraft Launcher non può installare la versione {version} sopra questa copia.
+	Add desktop shortcut	Aggiungi collegamento sul desktop
+	Launch options…	Opzioni di avvio…
+	{name} launch options	Opzioni di avvio di {name}
+	Flags added each time the app is opened	Opzioni aggiunte ogni volta che si apre l'app
+	Separate flags with spaces. Quote a value that has spaces in it.	Separa le opzioni con spazi. Metti tra virgolette un valore che contiene spazi.
+	A quote isn't closed.	Una virgoletta non è chiusa.
+	{name} wasn't opened: a quote in its launch options isn't closed.	{name} non è stata aperta: una virgoletta nelle sue opzioni di avvio non è chiusa.
+	Save	Salva
+	Ask for permission once when updating all apps	Chiedi l'autorizzazione una volta sola quando aggiorni tutte le app
+	Hide ArtCraft Launcher from the Dock while in the background	Nascondi ArtCraft Launcher dal Dock quando è in background
+	Pin {name} to top	Fissa {name} in cima
+	Unpin {name}	Sblocca {name} dalla cima
+	Waiting for another download…	In attesa di un altro download…
+	Simultaneous downloads	Download contemporanei
+	No limit	Nessun limite
+	Downloads running together share your connection, so each one is slower.	I download in corso insieme si dividono la connessione, quindi ognuno è più lento.
+artcraft	AI image and video creation	Creazione di immagini e video con l'IA
+mailcraft	Mail, calendar and contacts	Posta, calendario e contatti
+notecraft	Notes, notebooks and canvas pages	Note, quaderni e pagine su tela
+loopcraft	Pattern-based music workstation	Workstation musicale basata su pattern
+	Next GitHub check at {time}	Prossimo controllo su GitHub alle {time}
+	Next check at {time}	Prossimo controllo alle {time}
+@msg	ArtCraft Launcher couldn't start its window on {backend}: {e}	ArtCraft Launcher non è riuscito ad aprire la sua finestra con {backend}: {e}
+	What's Changed	Novità
+	Download size: {size}	Dimensione del download: {size}
+@msg	Desktop shortcut created for {name}	Collegamento sul desktop creato per {name}
+@msg	Couldn't create the desktop shortcut: {e}	Impossibile creare il collegamento sul desktop: {e}
+@msg	A desktop shortcut named {name} already exists	Esiste già un collegamento sul desktop chiamato {name}
+anicraft	2D vector animation	Animazione vettoriale 2D
+anicraft	Vector animation on a timeline you know.	Animazione vettoriale su una timeline che conosci già.
+anicraft	Open-source 2D vector animation, built in pure Rust.	Animazione vettoriale 2D open source, scritta interamente in Rust.
+anicraft	Familiar by design	Familiare per scelta
+anicraft	Stage, tools, timeline, layers, keyframes, Properties and Library sit where animators expect them, with onion skinning for in-betweening.	Stage, strumenti, timeline, livelli, fotogrammi chiave, Proprietà e Libreria sono dove gli animatori se li aspettano, con la carta cipolla per gli intercalari.
+anicraft	Tweens that ease	Interpolazioni con andamento
+anicraft	Classic tweens with eight easing presets and custom ease curves, plus shape tweens that morph one vector contour into another.	Interpolazioni classiche con otto andamenti predefiniti e curve personalizzate, più interpolazioni di forma che trasformano un contorno vettoriale in un altro.
+	Version pinned to {version}. Click to unlock.	Versione bloccata alla {version}. Clicca per sbloccarla.
+	Unlock version?	Sbloccare la versione?
+	{app} is pinned to {version}. Follow the latest release instead?	{app} è bloccata alla {version}. Vuoi seguire invece l'ultima release?
+	Unlock	Sblocca
+	AI agents	Agenti IA
+	While this is on, AI apps that use MCP, such as Claude, Cursor or LM Studio, can work with every installed Craft app through one entry. While it is off, no agent can reach them, and the entries added here are removed.	Quando è attivo, le app di IA che usano MCP, come Claude, Cursor o LM Studio, possono lavorare con tutte le app Craft installate tramite un'unica voce. Quando è spento, nessun agente può raggiungerle e le voci aggiunte da qui vengono rimosse.
+	Quick install	Installazione rapida
+	Adds the Craft apps to that client. Restart the client afterwards.	Aggiunge le app Craft a quel client. Poi riavvia il client.
+	Other clients	Altri client
+	Copy the configuration and paste it into the client's MCP settings.	Copia la configurazione e incollala nelle impostazioni MCP del client.
+	Copy JSON	Copia JSON
+	Copy for VS Code	Copia per VS Code
+	Copy for Codex (TOML)	Copia per Codex (TOML)
+	Configuration copied.	Configurazione copiata.
+	{client} loads its MCP servers only when it starts, so the Craft apps appear after a restart. Restarting closes {client}, including a reply it is still writing.	{client} carica i suoi server MCP solo all'avvio, quindi le app Craft compaiono dopo un riavvio. Il riavvio chiude {client}, anche una risposta che sta ancora scrivendo.
+	Restart {client}	Riavvia {client}
+	Restarting {client}…	Riavvio di {client}…
+	The Craft gateway (craft-ai-mcp) is not installed beside the launcher.	Il gateway Craft (craft-ai-mcp) non è installato accanto al launcher.
+	Let AI agents use Craft apps	Consenti agli agenti IA di usare le app Craft
+	Apps agents can reach: {count}	App raggiungibili dagli agenti: {count}
+	Added	Aggiunto
+	Remove	Rimuovi
+	Add	Aggiungi
+	Fonts	Font
+	Allow font downloads	Consenti il download dei font
+	Couldn't change the font download setting: {e}	Impossibile cambiare l'impostazione del download dei font: {e}
+	Fonts download from their sources only when you install one. Font previews have their own setting below. Every Craft app shares this setting.	I font vengono scaricati dalle loro fonti solo quando ne installi uno. Le anteprime dei font hanno un'impostazione a parte qui sotto. Tutte le app Craft condividono questa impostazione.
+	Sources	Fonti
+	Apps	App
+	Fonts for every Craft app	Font per tutte le app Craft
+	Show font previews	Mostra le anteprime dei font
+	Font preview server	Server delle anteprime dei font
+	Couldn't use this server: {e}	Impossibile usare questo server: {e}
+	Couldn't change the font previews setting: {e}	Impossibile cambiare l'impostazione delle anteprime dei font: {e}
+	Set by {name} in the environment.	Impostato da {name} nell'ambiente.
+	Fonts you haven't installed show their previews from this server, and installs try it first. Empty uses the default server.	I font che non hai installato mostrano l'anteprima da questo server, e le installazioni provano prima da lì. Se è vuoto si usa il server predefinito.
+	Enable developer builds	Attiva le build di sviluppo
+	Enable developer builds?	Attivare le build di sviluppo?
+	Install developer build	Installa la build di sviluppo
+	New builds as the apps evolve. Stable copies stay separate.	Nuove build man mano che le app evolvono. Le copie stabili restano separate.
+	No developer build is available yet.	Non c'è ancora una build di sviluppo disponibile.
+	Only this developer build will be removed. Stable copies and user data are kept.	Verrà rimossa solo questa build di sviluppo. Le copie stabili e i dati dell'utente restano.
+	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Si possono installare solo build verificate e isolate. Disattivarle non elimina mai le copie installate né i loro dati.
+	Open stable	Apri la stabile
+	Developer Builds	Build di sviluppo
+	Developer Build	Build di sviluppo
+	Developer builds are off. Installed copies and their data are kept.	Le build di sviluppo sono disattivate. Le copie installate e i loro dati restano.
+	Developer build installation is unavailable on this platform.	L'installazione delle build di sviluppo non è disponibile su questa piattaforma.
+	Show installed copy	Mostra la copia installata
+	Stable	Stabile
+	These are developer builds. They will have issues and may lose work.	Queste sono build di sviluppo. Avranno problemi e potrebbero farti perdere lavoro.
+	They install separately with separate settings. Keep backups: files saved by a newer build may not open in stable versions.	Si installano a parte, con impostazioni proprie. Tieni dei backup: i file salvati da una build più recente potrebbero non aprirsi nelle versioni stabili.
+	Try nightly builds	Prova le build notturne
+	Turn off developer builds	Disattiva le build di sviluppo
+	Uninstall developer build	Disinstalla la build di sviluppo
+	Uninstall developer build?	Disinstallare la build di sviluppo?
+	Uninstall developer build…	Disinstalla la build di sviluppo…
+	Developer builds are off.	Le build di sviluppo sono disattivate.
+	Installed copies and their data are kept. To discover new builds, enable developer builds in Settings.	Le copie installate e i loro dati restano. Per scoprire nuove build, attiva le build di sviluppo nelle Impostazioni.
+	Installed developer build	Build di sviluppo installata
+	Nightly builds use a separate install and settings. Stable updates stay unchanged.	Le build notturne usano un'installazione e impostazioni separate. Gli aggiornamenti stabili non cambiano.
+	Could not check for developer builds.	Impossibile controllare le build di sviluppo.
+	No developer builds are available yet.	Non ci sono ancora build di sviluppo disponibili.
+	The developer channel is updated automatically every night with the latest code. It may have bugs, performance and stability issues, and unfinished work. Please use the stable channel for important work.	Il canale di sviluppo si aggiorna automaticamente ogni notte con il codice più recente. Può avere bug, problemi di prestazioni e stabilità e lavori non finiti. Per il lavoro importante usa il canale stabile.
+	The developer channel is updated automatically every night with the latest code. {warning} Please use the stable channel for important work.	Il canale di sviluppo si aggiorna automaticamente ogni notte con il codice più recente. {warning} Per il lavoro importante usa il canale stabile.
+	It may have bugs, performance and stability issues, and unfinished work.	Può avere bug, problemi di prestazioni e stabilità e lavori non finiti.
+	Developer builds let you try new work early, but they will have bugs and may lose unsaved work.	Le build di sviluppo ti fanno provare in anticipo le novità, ma avranno bug e potrebbero farti perdere il lavoro non salvato.
+	They install alongside your stable apps with their own settings and data, leaving your stable setup untouched. Always back up important files before opening them in a developer build, as newer saves may not open in stable versions.	Si installano accanto alle app stabili con impostazioni e dati propri, senza toccare la configurazione stabile. Fai sempre un backup dei file importanti prima di aprirli in una build di sviluppo: i salvataggi più recenti potrebbero non aprirsi nelle versioni stabili.
+	You can turn this off at any time without deleting your installed developer builds or their data.	Puoi disattivarle in qualsiasi momento senza eliminare le build di sviluppo installate né i loro dati.
+	{month}/{day}/{year}	{day}/{month}/{year}
+	Nightly builds	Build notturne
+	Discover nightly builds (Developer Builds page)	Scopri le build notturne (pagina Build di sviluppo)
+	Separate installs, settings and data. Turning this off keeps installed copies and their data.	Installazioni, impostazioni e dati separati. Disattivandole, le copie installate e i loro dati restano.
+	Developer builds aren't available on this platform yet.	Le build di sviluppo non sono ancora disponibili su questa piattaforma.
+	Betas and release candidates can replace your stable installation.	Beta e release candidate possono sostituire l'installazione stabile.
+	Previous verified result is stale. Check again before installing.	L'ultima verifica non è più valida. Controlla di nuovo prima di installare.
+	Last verified: {ago}	Ultima verifica: {ago}
+	Last attempt: {ago}	Ultimo tentativo: {ago}
+	Retry available in {minutes} min	Nuovo tentativo possibile tra {minutes} min
+	Announcements	Annunci
+	No announcements	Nessun annuncio
+@plural	Announcements, {n} unread|Announcements, {n} unread	Annunci, {n} non letto|Annunci, {n} non letti
+	Go back to {version}?	Tornare alla {version}?
+	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.	{app} {installed} non è pubblicata, quindi se il ritorno alla {chosen} non riesce, il launcher reinstalla la {fallback}. Molto probabilmente è la versione che hai.
+	Go back	Torna indietro
+	{app} {version} isn't published any more, so it couldn't be put back if going back fails.	{app} {version} non è più pubblicata, quindi non si potrebbe rimettere se il ritorno non riesce.
+	Going back to an older version of {app} isn't available for this kind of install yet.	Tornare a una versione precedente di {app} non è ancora possibile per questo tipo di installazione.
+@msg	Verification of this Developer Build is waiting for the server’s retry deadline. Refreshing the catalog does not bypass that wait.	La verifica di questa build di sviluppo attende la scadenza indicata dal server per riprovare. Aggiornare il catalogo non salta l'attesa.
+	Available · {date}	Disponibile · {date}
+	Available: {version}	Disponibile: {version}
+	Build details	Dettagli della build
+	Build info is outdated.	Le informazioni sulla build sono vecchie.
+	Check for updates.	Controlla gli aggiornamenti.
+	Couldn’t check {app} for updates: {reason}	Impossibile controllare gli aggiornamenti di {app}: {reason}
+	Couldn’t finish installing the {app} developer build: {reason}	Impossibile completare l'installazione della build di sviluppo di {app}: {reason}
+	Couldn’t finish uninstalling the {app} developer build: {reason}	Impossibile completare la disinstallazione della build di sviluppo di {app}: {reason}
+	Couldn’t open the {app} developer build: {reason}	Impossibile aprire la build di sviluppo di {app}: {reason}
+	Couldn’t show the {app} developer build: {reason}	Impossibile mostrare la build di sviluppo di {app}: {reason}
+	Couldn’t verify the latest build.	Impossibile verificare l'ultima build.
+	Installed · {date}	Installata · {date}
+	Installed: {version}	Installata: {version}
+	Last seen	Vista l'ultima volta
+	Last seen · {date}	Vista l'ultima volta · {date}
+	Last seen: {version}	Vista l'ultima volta: {version}
+	No verified build information.	Nessuna informazione verificata sulla build.
+	Not checked yet.	Non ancora controllata.
+	This build can’t be installed.	Questa build non si può installare.
+	Update available · {date}	Aggiornamento disponibile · {date}
+	Wait for the next check.	Attendi il prossimo controllo.
+	{app} developer build: {reason}	Build di sviluppo di {app}: {reason}
+	Check for updates to install.	Controlla gli aggiornamenti per installare.
+	Show in folder	Mostra nella cartella
+	Check details	Controlla i dettagli
+	Couldn’t check for developer builds.	Impossibile controllare le build di sviluppo.
+	Developer builds need attention.	Le build di sviluppo richiedono attenzione.
+	No developer builds available · checked {ago}	Nessuna build di sviluppo disponibile · controllato {ago}
+	Some apps couldn’t be checked.	Non è stato possibile controllare alcune app.
+	Some apps still need to be checked.	Alcune app devono ancora essere controllate.
+	Try checking again.	Prova a controllare di nuovo.
+	Nightly only	Solo build notturna
+	Available in Developer Builds	Disponibile nelle build di sviluppo
+stencilcraft	Vinyl, stencil and laser cut studio	Studio per vinile, stencil e taglio laser
+	Icon size	Dimensione delle icone
+	Small	Piccole
+	Medium	Medie
+	Large	Grandi
+	Extensions	Estensioni
+	Filter extensions	Filtra le estensioni
+	No matching extensions	Nessuna estensione corrispondente
+	Retry	Riprova
+	Connection lost	Connessione persa
+	Installed for the Craft apps only: the copy into the system font folder was refused	Installato solo per le app Craft: la copia nella cartella dei font di sistema è stata rifiutata
+	The font is no longer installed, so it was not shared	Il font non è più installato, quindi non è stato condiviso
+	Previous	Precedente
+	Next	Successivo
+	General	Generale
+	Storage	Spazio
+	Overview	Panoramica
+	Manage	Gestisci
+	Discover	Scopri
+	View	Visualizza
+	All fonts	Tutti i font
+	Favourites	Preferiti
+	Filters	Filtri
+	Search fonts	Cerca font
+	Preview	Anteprima
+	Make every pixel yours	Rendi tuo ogni pixel
+	Variable fonts	Font variabili
+	No fonts found	Nessun font trovato
+	Description	Descrizione
+	Publisher	Editore
+	Actions	Azioni
+	Search apps, fonts, extensions	Cerca app, font, estensioni
+	About this app	Informazioni su questa app
+	Installation	Installazione
+	Top rated	Più votate
+	Browse by Craft app	Sfoglia per app Craft
+	New on craft.ing	Novità su craft.ing
+	Theme	Tema
+	Density	Densità
+	Compact	Compatta
+	Comfortable	Comoda
+	Text size	Dimensione del testo
+	Unread	Non letti
+	Mark all read	Segna tutti come letti
+	View announcement	Vedi l'annuncio
+	Add a community app	Aggiungi un'app della community
+	Browse community projects on craft.ing.	Sfoglia i progetti della community su craft.ing.
+	Open Extensions	Apri Estensioni
+	Custom app icons	Icone personalizzate delle app
+	Change icon	Cambia icona
+	Set icon	Imposta icona
+	Reset icon	Ripristina icona
+	{count} downloads · {size}	{count} download · {size}
+	All categories	Tutte le categorie
+	Close matches for “{query}”	Risultati simili a «{query}»
+	↑ ↓ Move   Enter Open   Esc Close	↑ ↓ Sposta   Invio Apri   Esc Chiudi
+	Works with	Funziona con
+	Mode	Modalità
+	Themes and presets	Temi e preset
+	Show less	Mostra meno
+	View all	Vedi tutto
+	Update all	Aggiorna tutte
+	Sort available: {order}	Ordinamento disponibile: {order}
+	No stable release	Nessuna release stabile
+	Featured	In evidenza
+	Follow the system or choose a mode.	Segui il sistema o scegli una modalità.
+	Launcher color palette.	Tavolozza colori del launcher.
+	Comfortable gives controls more room.	Comoda dà più spazio ai controlli.
+	Scales interface text.	Ridimensiona il testo dell'interfaccia.
+	Sets the app icon size on catalog cards.	Imposta la dimensione delle icone delle app nelle schede del catalogo.
+	{count} styles	{count} stili
+	View details	Vedi i dettagli
+	Catalog source	Origine del catalogo
+	App access	Accesso alle app
+	Reset filters	Azzera i filtri
+	Script	Scrittura
+	Any script	Qualsiasi scrittura
+	Any language	Qualsiasi lingua
+	Source	Fonte
+	All sources	Tutte le fonti
+	Catalog order	Ordine del catalogo
+	Styles	Stili
+	Category	Categoria
+	All types	Tutti i tipi
+	{count} extensions	{count} estensioni
+	By {name}	Di {name}
+	Current Version	Versione attuale

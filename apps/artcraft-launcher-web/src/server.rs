@@ -315,7 +315,7 @@ fn apply(seen: &mut Seen, state: ServerState, events: &mut Vec<Event>, first: bo
     if let Some(mcp) = &state.mcp
         && (first || seen.state.mcp.as_ref() != Some(mcp))
     {
-        events.push(Event::Mcp(McpState { base_url: absolute(&mcp.base_url), ..mcp.clone() }));
+        events.push(Event::HostedMcp(McpState { base_url: absolute(&mcp.base_url), ..mcp.clone() }));
     }
     seen.state = state;
 }
@@ -334,10 +334,16 @@ impl Backend for ServerBackend {
             Command::CheckForUpdates { force } => self.check(force),
             Command::Detect => self.refresh(true),
             Command::Install { app } => self.act(app, "install"),
+            // Update all: the server installs each in turn, with no permission prompt to share.
+            Command::InstallAll { apps } => {
+                for app in apps {
+                    self.act(app, "install");
+                }
+            }
             Command::Uninstall { app } => self.act(app, "uninstall"),
             Command::Pause { app } => self.act(app, "pause"),
             Command::Cancel { app } => self.act(app, "cancel"),
-            Command::Launch { app } => {
+            Command::Launch { app, .. } => {
                 let installed = self.seen.borrow().state.apps.iter().any(|a| a.id == app && a.installed.is_some());
                 if installed {
                     let url = self.seen.borrow().state.app_url(&app);
@@ -359,9 +365,21 @@ impl Backend for ServerBackend {
             Command::SignOut => sign_out(),
             Command::McpDownload { app, client, path } => self.download(app, client, path),
             Command::McpUpload { app, client } => self.upload(app, client),
-            // Desktop only: there are no folders to show or write over on the server.
+            // Desktop only: there are no folders to show or write over on the server,
             // and the server hosts each app's latest browser build only, so no version to choose.
-            Command::Reveal { .. } | Command::UpdateLauncher | Command::Replace { .. } | Command::ListVersions { .. } => {}
+            // No Developer Builds, desktop shortcuts, download order or desktop AI agents here either.
+            Command::Reveal { .. }
+            | Command::UpdateLauncher
+            | Command::Replace { .. }
+            | Command::ListVersions { .. }
+            | Command::InstallOffer { .. }
+            | Command::InstallChosen { .. }
+            | Command::CreateDesktopShortcut { .. }
+            | Command::DownloadOrder(_)
+            | Command::McpState
+            | Command::McpSetAgents { .. }
+            | Command::McpSetClient { .. }
+            | Command::McpRestartClient { .. } => {}
         }
     }
 
@@ -374,7 +392,7 @@ impl Backend for ServerBackend {
 
     fn capabilities(&self) -> Capabilities {
         // Everything shows for everyone; what needs the administrator signs in first.
-        Capabilities { manage_apps: true, reveal_label: "", self_update: false, install_apps: true, web_apps: true }
+        Capabilities { manage_apps: true, reveal_label: "", self_update: false, install_apps: true, web_apps: true, desktop_shortcuts: false }
     }
 
     fn signed_in(&self) -> Option<bool> {

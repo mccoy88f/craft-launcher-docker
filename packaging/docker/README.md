@@ -147,13 +147,17 @@ confines every read and write too; for MaterialCraft, its own `--read-root` and 
 which do the same). One that refuses isn't run, since it could reach every file
 the server can; the log says what it answered, and the app's **MCP server** box says **Not yet
 compatible with MCP**. Its next release that takes the options works as soon as the app is updated.
-As of 4 November 2026 (each app's latest release):
+As of 3 December 2026 (each app's latest release):
 
 | | Apps |
 |---|---|
-| Work | PhotoCraft 0.20, VectorCraft 0.21, EffectCraft 0.21, WordCraft 0.15, SoundCraft 0.17, PdfCraft 0.18, DesignCraft 0.17, DeckCraft 0.15, FigCraft 0.15, TextureCraft 0.3, MaterialCraft 0.1 |
-| Not compatible yet (not in their code either) | FilmCraft 0.17, LightCraft 0.18, GridCraft 0.16, CADCraft 0.17, Craft Anything 0.3 |
-| Not hosted here | SolidCraft: a community app (`tangency-labs/solidcraft`), listed by the launcher but never downloaded or run by this server, which takes apps only from `storytold/` |
+| Work | PhotoCraft 0.23, VectorCraft 0.25, EffectCraft 0.26, WordCraft 0.19, SoundCraft 0.21, PdfCraft 0.23, DesignCraft 0.22, DeckCraft 0.20, FigCraft 0.19, CADCraft 0.21, TextureCraft 0.6, MaterialCraft 0.4, AniCraft 0.3 |
+| Not compatible yet | FilmCraft 0.21 (refuses the options), LightCraft 0.22, GridCraft 0.20, Craft Anything 0.6 |
+| No release yet | StencilCraft, LoopCraft: they show **Coming soon** until their first release |
+| Not hosted here | SolidCraft (`tangency-labs/solidcraft`), MailCraft (`UCSLabs/mailcraft`) and NoteCraft (`AlienTechSoftware/notecraft`): community apps, listed by the launcher but never downloaded or run by this server, which takes apps only from `storytold/` |
+
+An app's browser version is installable only when its release publishes a `<app>-web-<version>.zip`;
+otherwise its card says **Not available**.
 
 DeckCraft before 0.8 and DesignCraft before 0.9 can still have their tool built from source
 (below); update them instead when you can.
@@ -181,13 +185,16 @@ Without the `cli-builder` service, the box says it's needed. Remove the service 
 
 ## The apps' own languages
 
-The launcher's page is in Italian (and thirteen other languages); each Craft App has its own
-interface languages, which the launcher doesn't change. As of 4 November 2026 (each app's code):
+The launcher's page is in Italian (and fifteen other languages, Ukrainian and Bosnian among the
+newest); each Craft App has its own interface languages, which the launcher doesn't change. More
+and more apps take their translations from the shared
+[`storytold/craft-i18n`](https://github.com/storytold/craft-i18n) catalogs. As of 3 December 2026
+(each app's code and craft-i18n):
 
 | | Apps |
 |---|---|
-| Italian | PhotoCraft, VectorCraft, FilmCraft, LightCraft, PdfCraft, DesignCraft, FigCraft, WordCraft, GridCraft, CADCraft, TextureCraft |
-| English only, or no Italian yet | EffectCraft (Chinese, Japanese, Spanish and others in part), DeckCraft, SoundCraft, MaterialCraft, Craft Anything (Chinese, Czech, German, Russian and others) |
+| Italian | PhotoCraft, VectorCraft, FilmCraft, LightCraft, PdfCraft, DesignCraft, FigCraft, WordCraft, GridCraft, CADCraft, TextureCraft, Craft Anything, StencilCraft |
+| English only, or no Italian yet | EffectCraft, DeckCraft, SoundCraft, MaterialCraft, AniCraft, LoopCraft |
 
 ## Settings
 

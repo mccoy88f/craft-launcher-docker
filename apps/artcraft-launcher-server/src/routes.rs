@@ -510,7 +510,7 @@ async fn app_pwa_file(State(server): State<Shared>, Path((app, file)): Path<(Str
     let (kind, body): (&'static str, Body) = match file.as_str() {
         "manifest.webmanifest" => ("application/manifest+json", Body::from(crate::pwa::manifest(app))),
         "icon.png" => match crate::pwa::icon(app.id) {
-            Some(png) => ("image/png", Body::from(png)),
+            Some((png, _)) => ("image/png", Body::from(png)),
             None => return StatusCode::NOT_FOUND.into_response(),
         },
         _ => return StatusCode::NOT_FOUND.into_response(),

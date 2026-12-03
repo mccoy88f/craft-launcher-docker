@@ -15,8 +15,13 @@ pub const DIR: &str = "__artcraft-pwa";
 /// The largest app page the link is added to; a bigger one is served as it is.
 pub const PAGE_MAX: u64 = 1 << 20;
 
-/// The app's 256 px icon, copied unmodified from its own repo (`assets/app-icons/256/`).
-pub fn icon(app: &str) -> Option<&'static [u8]> {
+/// The app's icon and its size in pixels: the 256 px one copied unmodified from its own repo
+/// (`assets/app-icons/256/`), else the 128 px one from the signed app catalog (newer apps).
+pub fn icon(app: &str) -> Option<(&'static [u8], u32)> {
+    icon_256(app).map(|png| (png, 256)).or_else(|| artcraft_launcher_core::catalog::app_icon_png(app).map(|png| (png, 128)))
+}
+
+fn icon_256(app: &str) -> Option<&'static [u8]> {
     Some(match app {
         "photocraft" => include_bytes!("../../../assets/app-icons/256/photocraft.png"),
         "vectorcraft" => include_bytes!("../../../assets/app-icons/256/vectorcraft.png"),
@@ -45,8 +50,8 @@ fn hex([r, g, b]: [u8; 3]) -> String {
 /// The app's web app manifest. Its addresses are relative to the manifest itself, so the app's
 /// folder (one up) is its start page and its scope, and its id.
 pub fn manifest(app: &CraftApp) -> String {
-    let icons = if icon(app.id).is_some() {
-        serde_json::json!([{ "src": "icon.png", "sizes": "256x256", "type": "image/png", "purpose": "any" }])
+    let icons = if let Some((_, px)) = icon(app.id) {
+        serde_json::json!([{ "src": "icon.png", "sizes": format!("{px}x{px}"), "type": "image/png", "purpose": "any" }])
     } else {
         serde_json::json!([])
     };
@@ -101,7 +106,7 @@ mod tests {
     #[test]
     fn every_official_app_has_an_icon() {
         for a in artcraft_launcher_core::catalog::SUITE.iter().filter(|a| crate::hosting::hostable(a)) {
-            let png = icon(a.id).unwrap_or_else(|| panic!("{} has no PWA icon", a.id));
+            let (png, _) = icon(a.id).unwrap_or_else(|| panic!("{} has no PWA icon", a.id));
             assert!(png.starts_with(b"\x89PNG"), "{}", a.id);
         }
     }

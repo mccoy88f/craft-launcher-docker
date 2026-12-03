@@ -27,7 +27,14 @@ impl Backend for Fake {
         std::mem::take(&mut self.events)
     }
     fn capabilities(&self) -> Capabilities {
-        Capabilities { manage_apps: true, reveal_label: "Show in Finder", self_update: true, install_apps: true, web_apps: false }
+        Capabilities {
+            manage_apps: true,
+            reveal_label: "Show in Finder",
+            self_update: true,
+            install_apps: true,
+            web_apps: false,
+            desktop_shortcuts: false,
+        }
     }
     fn platform(&self) -> Option<Platform> {
         Some(Platform { os: Os::MacOs, arch: Arch::Arm64 })
